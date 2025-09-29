@@ -14,7 +14,7 @@ import { readDataFile, writeDataFile } from "../db/db_transactions.js";
 
 const router = Router();
 
-// GET /api/v2/students
+// GET /api/v3/students
 // get students (by program)
 router.get("/", async (req: Request, res: Response) => {
   try {
@@ -45,7 +45,7 @@ router.get("/", async (req: Request, res: Response) => {
   }
 });
 
-// GET /api/v2/students/{studentId}
+// GET /api/v3/students/{studentId}
 router.get("/:studentId", async (req: Request, res: Response) => {
   try {
     const students = await readDataFile();
@@ -84,7 +84,7 @@ router.get("/:studentId", async (req: Request, res: Response) => {
   }
 });
 
-// POST /api/v2/students, body = {new student data}
+// POST /api/v3/students, body = {new student data}
 // add a new student
 router.post("/", async (req: Request, res: Response) => {
   try {
@@ -134,7 +134,7 @@ router.post("/", async (req: Request, res: Response) => {
   }
 });
 
-// PUT /api/v2/students, body = {studentId}
+// PUT /api/v3/students, body = {studentId}
 // Update specified student
 router.put("/", async (req: Request, res: Response) => {
   try {
@@ -184,7 +184,7 @@ router.put("/", async (req: Request, res: Response) => {
   }
 });
 
-// DELETE /api/v2/students, body = {studentId}
+// DELETE /api/v3/students, body = {studentId}
 router.delete("/", async (req: Request, res: Response) => {
   try {
     const students = await readDataFile();
